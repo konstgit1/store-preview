@@ -46,7 +46,7 @@ iframe.scr{border:0;display:block;overflow:hidden}
 <script src="prod_tpl.js"></script>
 </head><body>
 <div class="bar">
- <div class="g" id="setG"><button data-v="old">Сейчас в сторе</button><button data-v="v8">v8 клещ</button><button data-v="v8g">v8 мошка</button><button data-v="v9" class="on">v9 финал</button></div>
+ <div class="g" id="setG"><button data-v="old">Сейчас в сторе</button><button data-v="v9" class="on">v9 мошка</button><button data-v="v9m">v9 клещ</button></div>
  <div class="g" id="posG"><button data-v="2" class="on">Planto 2-м в выдаче</button><button data-v="5">5-м</button></div>
 </div>
 <div class="stage">
@@ -69,7 +69,7 @@ const OLD={n:'Plant Care and Watering remind',s:'Identify by photo, check light'
  shots:['01-know-every-plant','02-heal-a-sick-plant','03-dont-forget-to-water','04-talk-to-your-plant','05-keep-the-garden'].map(x=>'../refs/appstore/'+x+'.png')};
 const NEW={n:'Plantó: Plant ID &amp; Care',s:'Watering Reminder, Light Meter'};
 const SETS={old:OLD};
-for(const [k,p,n] of [['v8','v8',9],['v8g','v8g',9],['v9','v9',9]]) SETS[k]={...NEW,shots:Array.from({length:n},(_,i)=>`out/${p}_0${i+1}.png?${Date.now()}`)};
+for(const [k,p,n] of [['v9','v9',9],['v9m','v9m',9]]) SETS[k]={...NEW,shots:Array.from({length:n},(_,i)=>`out/${p}_0${i+1}.png?${Date.now()}`)};
 let st={set:'v9',pos:2};
 function li(a,ours){
  const m=ours?SETS[st.set]:null;
