@@ -1,0 +1,112 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planto в App Store — макет</title>
+<style>
+:root{--bg:#fff;--fg:#000;--sub:#8A8A8E;--sep:#E5E5EA;--btn:#EEF0F5;--blue:#0A7AFF;--page:#E9E7E2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:var(--page);color:#222;min-height:100vh}
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ddd;font:14px system-ui}
+.bar .g{display:flex;border:1px solid #ccc;border-radius:9px;overflow:hidden}
+.bar button{border:0;background:#fff;padding:7px 12px;font:inherit;cursor:pointer}
+.bar button.on{background:#1D3829;color:#fff}
+.stage{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;padding:28px 16px 60px}
+.dev{width:426px;max-width:100%;height:898px;border-radius:60px;background:#111;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.25);flex:none}
+.scr{width:100%;height:100%;border-radius:48px;overflow:auto;background:var(--bg);color:var(--fg);position:relative;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+iframe.scr{border:0;display:block;overflow:hidden}
+.cap{width:426px;max-width:100%;text-align:center;font:600 13px system-ui;color:#555;margin-bottom:8px}
+.sbar{height:50px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 34px 6px;font-weight:600;font-size:16px}
+/* product page */
+.ph{display:flex;gap:16px;padding:10px 20px 16px}
+.ic{border:.5px solid rgba(128,128,128,.25);object-fit:cover}
+.ph .ic{width:118px;height:118px;border-radius:26px;flex:none}
+.ph h1{font-size:22px;font-weight:700;line-height:1.15}
+.ph p{font-size:15px;color:var(--sub);margin:3px 0 12px}
+.get{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:15px;border-radius:16px;padding:6px 22px}
+.info{display:flex;border-top:.5px solid var(--sep);border-bottom:.5px solid var(--sep);margin:0 20px;padding:10px 0;text-align:center}
+.info div{flex:1;border-right:.5px solid var(--sep);font-size:11px;color:var(--sub)}.info div:last-child{border:0}
+.info b{display:block;font-size:18px;color:var(--sub);margin:3px 0}
+.car{display:flex;gap:10px;overflow-x:auto;padding:18px 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car img{height:470px;aspect-ratio:1320/2868;flex:none;border-radius:18px;scroll-snap-align:start;border:.5px solid rgba(128,128,128,.3)}
+.car.old img{aspect-ratio:1206/2622}
+.desc{padding:0 20px 30px;font-size:15px;line-height:1.4}
+.desc .more{color:var(--blue)}
+@media (max-width:700px){body{overflow-x:hidden}.stage>div{width:100%;min-width:0}.bar{padding:8px;gap:6px;font-size:12px}.bar button{padding:6px 7px}.car img{height:400px}
+ .stage{padding:12px 0 40px;gap:24px}.dev{width:100%;height:auto;border-radius:0;padding:0;background:none;box-shadow:none}.scr{border-radius:0;height:auto;overflow:visible}.cap{width:100%}.sbar{display:none}}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.on{display:flex}
+#lb img{max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain;border-radius:min(4vw,24px);user-select:none;-webkit-user-drag:none}
+#lb .x,#lb .nav{position:absolute;color:#fff;font:600 30px/1 system-ui;background:rgba(255,255,255,.14);border:0;border-radius:50%;width:48px;height:48px;cursor:pointer}
+#lb .x{top:14px;right:14px}#lb .p{left:14px;top:50%}#lb .n{right:14px;top:50%}
+#lb .cnt{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ccc;font:14px system-ui}
+@media (max-width:700px){#lb .nav{display:none}}
+.note{max-width:860px;margin:0 auto;padding:0 16px 40px;font:14px/1.5 system-ui;color:#444}
+</style>
+<script src="serp_tpl.js"></script>
+<script src="prod_tpl.js"></script>
+</head><body>
+<div class="bar">
+ <div class="g" id="setG"><button data-v="old">Сейчас в сторе</button><button data-v="v8">v8 клещ</button><button data-v="v8g">v8 мошка</button><button data-v="v9" class="on">v9 финал</button></div>
+ <div class="g" id="posG"><button data-v="2" class="on">Planto 2-м в выдаче</button><button data-v="5">5-м</button></div>
+</div>
+<div class="stage">
+ <div><div class="cap">Поиск «plant identifier» — вёрстка apps.apple.com</div><div class="dev"><iframe class="scr" id="search"></iframe></div></div>
+ <div><div class="cap">Страница приложения — вёрстка apps.apple.com</div><div class="dev"><iframe class="scr" id="page"></iframe></div></div>
+</div>
+<div id="lb"><img alt=""><button class="x" aria-label="Закрыть">×</button><button class="nav p" aria-label="Назад">‹</button><button class="nav n" aria-label="Вперёд">›</button><div class="cnt"></div></div>
+<div class="note">Выдача собрана из настоящей страницы apps.apple.com (их HTML и CSS, 02.12.2026); скрины, иконки и подзаголовки конкурентов — их настоящие. Порядок результатов условный.
+Рейтинга у Planto пока нет — поэтому под названием пусто. Новые название и подзаголовок — предложение, не текущие.</div>
+<script>
+const C='../research/appstore-competitors/';
+const u=p=>(window.MAP&&MAP[p.split('?')[0]])||p;
+const comp=[
+ {k:'picturethis',n:'PictureThis - Plant Identifier',s:'Plant care and identification',c:'1.1M'},
+ {k:'plantin',n:'PlantIn: Plant Identifier・Care',s:'Disease diagnosis・advice app',c:'231K'},
+ {k:'planta',n:'Planta: Plant &amp; Garden Care',s:'Identifier, Diagnose &amp; Journal',c:'115K'},
+ {k:'planty',n:'Plant Identifier, Care: Planty',s:'Tree Identification, Ad- Free',c:'38K'},
+ {k:'greg',n:'Greg: Plant Identifier &amp; Care',s:'Identify, Diagnose &amp; Reminders',c:'21K'}];
+const OLD={n:'Plant Care and Watering remind',s:'Identify by photo, check light',
+ shots:['01-know-every-plant','02-heal-a-sick-plant','03-dont-forget-to-water','04-talk-to-your-plant','05-keep-the-garden'].map(x=>'../refs/appstore/'+x+'.png')};
+const NEW={n:'Plantó: Plant ID &amp; Care',s:'Watering Reminder, Light Meter'};
+const SETS={old:OLD};
+for(const [k,p,n] of [['v8','v8',9],['v8g','v8g',9],['v9','v9',9]]) SETS[k]={...NEW,shots:Array.from({length:n},(_,i)=>`out/${p}_0${i+1}.png?${Date.now()}`)};
+let st={set:'v9',pos:2};
+function li(a,ours){
+ const m=ours?SETS[st.set]:null;
+ const shots=ours?m.shots:[1,2,3].map(i=>C+'shots/'+a.k+'_'+i+'.jpg');
+ const rating=ours?'':SERP_RATING.replace('{{COUNT}}',a.c);
+ return SERP_LI.replace('{{NAME}}',ours?m.n:a.n).replace('{{NAME}}',ours?m.n:a.n).replace('{{SUB}}',ours?m.s:a.s).replace('{{RATING}}',rating)
+  .replace('{{ICON}}',ours?'img/icon.png':C+'icons/'+a.k+'.jpg').replace('{{S1}}',shots[0]).replace('{{S2}}',shots[1]).replace('{{S3}}',shots[2]);
+}
+
+// тап по скрину внутри iframe -> полноэкранный просмотр
+const TAP="<script>document.addEventListener('click',function(e){var img=e.target.closest&&e.target.closest('img.artwork-component__image');if(!img)return;var sh=img.closest('ul.shelf-grid__list--grid-type-ScreenshotPhone');var g=sh?sh.querySelectorAll('img'):(img.closest('.artwork-container')?img.closest('li').querySelectorAll('.artwork-container img'):null);if(!g)return;e.preventDefault();e.stopPropagation();var l=[].map.call(g,function(i){return i.src});parent.postMessage({lb:l,i:l.indexOf(img.src)},'*');},true);<\/script>";
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');let L=[],I=0;
+function show(){lbi.src=L[I];lb.querySelector('.cnt').textContent=(I+1)+' / '+L.length;}
+function go(d){if(!L.length)return;I=(I+d+L.length)%L.length;show();}
+addEventListener('message',e=>{if(e.data&&e.data.lb){L=e.data.lb;I=Math.max(0,e.data.i);show();lb.classList.add('on');}});
+lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.p').onclick=e=>{e.stopPropagation();go(-1)};lb.querySelector('.n').onclick=e=>{e.stopPropagation();go(1)};
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbi)lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')lb.classList.remove('on');if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+let tx=0,moved=false;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;moved=false},{passive:true});
+lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){moved=true;go(dx<0?1:-1);e.preventDefault();}},{passive:false});
+lbi.addEventListener('click',e=>{if(moved){e.stopPropagation();}});
+function fixImgs(fr){if(!window.MAP)return;const d=fr.contentDocument;d.querySelectorAll('img').forEach(i=>{const k=(i.getAttribute('src')||'').split('?')[0];if(MAP[k])i.src=MAP[k];});
+ d.querySelectorAll('[style*="url("]').forEach(e=>{e.style.cssText=e.style.cssText.replace(/url\(["']?([^"')]+)["']?\)/g,(m,p)=>MAP[p.split('?')[0]]?'url('+MAP[p.split('?')[0]]+')':m);});}
+const mobile=()=>matchMedia('(max-width:700px)').matches;
+function render(){
+ const items=comp.map(a=>li(a,false));items.splice(st.pos-1,0,li(null,true));
+ const f=document.getElementById('search');
+ f.onload=()=>{ fixImgs(f); if(mobile()){ f.style.height=f.contentDocument.documentElement.scrollHeight+'px'; } };
+ f.srcdoc=SERP_PAGE.replace('{{CSS}}',SERP_CSS).replace('{{ITEMS}}',items.join('')).replace('</body>',TAP+'</body>');
+ const m=SETS[st.set];
+ const pg=document.getElementById('page');
+ pg.onload=()=>{ fixImgs(pg); if(mobile()){ pg.style.height=pg.contentDocument.documentElement.scrollHeight+'px'; } };
+ const ar=st.set=='old'?'0.46':'0.4603';
+ pg.srcdoc=PROD_PAGE.replace('{{CSS}}',SERP_CSS).replace('{{TITLE}}',m.n).replace('{{SUB}}',m.s).replaceAll('{{ICON}}','img/icon.png')
+   .replace('{{SHOTS}}',m.shots.map(x=>PROD_SHOT.replaceAll('{{AR}}',ar).replace('{{SRC}}',x)).join('')).replace('</body>',TAP+'</body>');
+}
+function grp(id,key,conv){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[key]=conv?conv(b.dataset.v):b.dataset.v;render();});}
+grp('setG','set');grp('posG','pos',Number);render();
+</script></body></html>
